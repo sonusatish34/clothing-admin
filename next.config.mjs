@@ -39,6 +39,10 @@
           protocol: 'https',
           hostname: 'cdn.zuget.com',
         },
+        {
+          protocol: 'https',
+          hostname: 'dimaxio.com',
+        },
       ],
     },
   };
