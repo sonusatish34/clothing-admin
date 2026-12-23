@@ -5,6 +5,7 @@ import Loader from '../../components/Loader';
 import { formatDateTime } from '@/utils/convertDate';
 import Image from 'next/image';
 import { CiSquarePlus } from "react-icons/ci";
+import { app_url } from "@/utils/appUrl";
 
 const Orders = () => {
   const router = useRouter();
@@ -30,7 +31,7 @@ const Orders = () => {
       };
 
       try {
-        const response = await fetch("https://dev.zuget.com/admin/orders-count", requestOptions);
+        const response = await fetch(`${app_url}/admin/orders-count`, requestOptions);
         const result = await response.json();
         if (result?.data?.count_results) {
           setCount(result.data.count_results.reverse());
@@ -56,7 +57,7 @@ const Orders = () => {
         return;
       }
 
-      fetch(`https://dev.zuget.com/admin/orders?status=${orderStatus}`, {
+      fetch(`${app_url}/admin/orders?status=${orderStatus}`, {
         method: 'GET',
         headers: {
           'Authorization': ` ${token}`,

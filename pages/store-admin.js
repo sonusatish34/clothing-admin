@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { IoIosArrowForward } from "react-icons/io";
 import { RiDeleteBin5Fill } from "react-icons/ri";
 import Swal from 'sweetalert2';
+import { app_url } from "@/utils/appUrl";
 
 export default function AddStoreAdmin() {
     const [ownerName, setOwnerName] = useState('');
@@ -29,7 +30,7 @@ export default function AddStoreAdmin() {
         };
 
         try {
-            const res = await fetch("https://dev.zuget.com/admin/approved-stores", requestOptions);
+            const res = await fetch(`${app_url}/admin/approved-stores`, requestOptions);
             const result = await res.json();
             setApprovedStores(result?.data?.results);
         } catch (error) {
@@ -49,7 +50,7 @@ export default function AddStoreAdmin() {
         };
 
         try {
-            const res = await fetch("https://dev.zuget.com/admin/get-store-admins", requestOptions);
+            const res = await fetch(`${app_url}/admin/get-store-admins`, requestOptions);
             const result = await res.json();
             setAdminList(result?.data);
         } catch (error) {
@@ -106,7 +107,7 @@ export default function AddStoreAdmin() {
                     redirect: "follow"
                 };
 
-                const res = await fetch("https://dev.zuget.com/admin/add-store-admin", requestOptions);
+                const res = await fetch(`${app_url}/admin/add-store-admin`, requestOptions);
                 const result = await res.json();
 
                 if (res.ok) {
@@ -148,7 +149,7 @@ export default function AddStoreAdmin() {
                     redirect: "follow"
                 };
 
-                const res = await fetch(`https://dev.zuget.com/admin/delete-store-admin?app_user_id=${id}`, requestOptions);
+                const res = await fetch(`${app_url}/admin/delete-store-admin?app_user_id=${id}`, requestOptions);
                 if (res.ok) {
                     Swal.fire('Deleted!', 'Store admin removed successfully.', 'success');
                     getStores();

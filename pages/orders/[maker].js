@@ -7,6 +7,7 @@ import { useRouter } from "next/router";
 import { formatDateTime } from "@/utils/convertDate";
 import { MdKeyboardBackspace } from "react-icons/md";
 import Loader from "../../components/Loader";
+import { app_url } from "@/utils/appUrl";
 
 const OrderDetailsPage = () => {
   const router = useRouter();
@@ -27,7 +28,7 @@ const OrderDetailsPage = () => {
         const token = localStorage.getItem(`${phone}_token`);
 
         const res = await fetch(
-          `https://dev.zuget.com/admin/order-details?order_id=${orderId}`,
+          `${app_url}/admin/order-details?order_id=${orderId}`,
           {
             headers: {
               accept: "application/json",
@@ -65,7 +66,7 @@ const OrderDetailsPage = () => {
         const token = localStorage.getItem(`${phone}_token`);
 
         const res = await fetch(
-          `https://dev.zuget.com/admin/delivery-partner-details?order_id=${orderId}&store_id=${storeId}`,
+          `${app_url}/admin/delivery-partner-details?order_id=${orderId}&store_id=${storeId}`,
           {
             headers: {
               accept: "application/json",

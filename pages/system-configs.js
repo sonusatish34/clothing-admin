@@ -1,6 +1,7 @@
 import Layout from '@/components/Layout/Layout';
 import React, { useEffect, useState } from 'react';
 import { FaEdit } from "react-icons/fa";
+import { app_url } from "@/utils/appUrl";
 
 const SystemConfig = () => {
     const [settings, setSettings] = useState(null);
@@ -30,7 +31,7 @@ const SystemConfig = () => {
             };
 
             try {
-                const response = await fetch("https://dev.zuget.com/admin/other-points-system", requestOptions);
+                const response = await fetch(`${app_url}/admin/other-points-system`, requestOptions);
                 const result = await response.json();
                 setSettings(result);
             } catch (error) {
@@ -82,7 +83,7 @@ const SystemConfig = () => {
         };
 
         try {
-            const response = await fetch("https://dev.zuget.com/admin/other-points-system", requestOptions);
+            const response = await fetch(`${app_url}/admin/other-points-system`, requestOptions);
             const result = await response.json();
 
             if (response.ok) {

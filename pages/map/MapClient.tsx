@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { GoogleMap, PolygonF } from '@react-google-maps/api';
 import { GoogleMapsProvider, useMapsContext } from "@/components/GoogleMapsProvider";
+import { app_url } from "@/utils/appUrl";
 const containerStyle = { width: '100%', height: '600px' };
 const ZONE_COLORS = {
   red: '#ef4444',
@@ -45,7 +46,7 @@ function DeliveryZoneMap() {
 
   const fetchZones = useCallback(async () => {
     try {
-      const res = await fetch("https://dev.zuget.com/admin/zones", {
+      const res = await fetch(`${app_url}/admin/zones`, {
         method: "GET",
         headers: {
           "accept": "application/json",
@@ -349,7 +350,7 @@ const finishDrawing = useCallback(() => {
     };
 
     try {
-      const response = await fetch('https://dev.zuget.com/admin/add-zone', {
+      const response = await fetch(`${app_url}/admin/add-zone`, {
         method: 'POST',
         headers: {
           'accept': 'application/json',

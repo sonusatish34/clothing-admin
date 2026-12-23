@@ -1,10 +1,9 @@
 import { io } from "socket.io-client";
-
-const API_BASE_URL = "https://dev.zuget.com"; // Replace with prod host when deploying
+import { app_url } from "@/utils/appUrl";
 
 export default function initAdminChat({ adminAccessToken, targetOrderId, onStateUpdate }) {
   // 1. Connect using /ws path and admin access token (do NOT pass app_user_id in URL or auth)
-  const socket = io(API_BASE_URL, {
+  const socket = io(app_url, {
     path: "/ws",
     auth: {
       token: adminAccessToken,

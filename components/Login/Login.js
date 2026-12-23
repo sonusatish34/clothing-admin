@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { FaWhatsapp, FaSpinner } from "react-icons/fa";
 import { useRouter } from "next/router";
 import Image from "next/image";
+import { app_url } from "@/utils/appUrl";
 
 const Login = ({ role = "admin" }) => {
   const router = useRouter();
@@ -132,7 +133,7 @@ const Login = ({ role = "admin" }) => {
   const sendOtp = async () => {
     setIsSendingOtp(true);
     setError("");
-    const url = `https://dev.zuget.com/admin/send-otp`;
+    const url = `${app_url}/admin/send-otp`;
 
     try {
       const response = await fetch(url, {
@@ -175,7 +176,7 @@ const Login = ({ role = "admin" }) => {
 
     setIsValidatingOtp(true);
     setOtpError("");
-    const url = `https://dev.zuget.com/admin/otp-validate`;
+    const url = `${app_url}/admin/otp-validate`;
     const userroleid = window.localStorage.getItem("user_role_id");
 
     try {

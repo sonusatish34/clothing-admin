@@ -6,6 +6,7 @@ import { GoogleMap, useJsApiLoader, PolygonF } from '@react-google-maps/api';
 import { FaCircle, FaEdit, FaTimes, FaMapMarkedAlt, FaCheckCircle, FaTrashAlt } from "react-icons/fa";
 import Layout from '@/components/Layout/Layout';
 import Swal from 'sweetalert2';
+import { app_url } from "@/utils/appUrl";
 
 const containerStyle = {
     width: '100%',
@@ -76,7 +77,7 @@ function Page() {
         };
 
         try {
-            const response = await fetch("https://dev.zuget.com/admin/zones", requestOptions);
+            const response = await fetch(`${app_url}/admin/zones`, requestOptions);
             const result = await response.json();
             if (result && result.data) {
                 setZonesData(result.data);
@@ -126,7 +127,7 @@ function Page() {
 
                 try {
                     const response = await fetch(
-                        `https://dev.zuget.com/admin/zone?zone_id=${zoneId}&app_user_id=${appUserId}`, 
+                        `${app_url}/admin/zone?zone_id=${zoneId}&app_user_id=${appUserId}`, 
                         requestOptions
                     );
                     
@@ -195,7 +196,7 @@ function Page() {
         };
 
         try {
-            const response = await fetch("https://dev.zuget.com/admin/edit-zone", requestOptions);
+            const response = await fetch(`${app_url}/admin/edit-zone`, requestOptions);
             if (response.ok) {
                 alert("Zone parameters synchronized successfully!");
                 setEditingZone(null);

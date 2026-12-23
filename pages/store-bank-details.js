@@ -7,6 +7,7 @@ import { FaRegEdit } from "react-icons/fa";
 import Swal from 'sweetalert2';
 import Image from "next/image";
 import Loader from "@/components/Loader";
+import { app_url } from "@/utils/appUrl";
 
 const BankDetailsForm = () => {
 
@@ -26,7 +27,7 @@ const BankDetailsForm = () => {
         formdata.append("file", file);
 
         try {
-            const res = await fetch("https://dev.zuget.com/s3/image-file", {
+            const res = await fetch(`${app_url}/s3/image-file`, {
                 method: "POST",
                 headers: {
                     accept: "application/json",
@@ -63,7 +64,7 @@ const BankDetailsForm = () => {
             };
 
             try {
-                const response = await fetch("https://dev.zuget.com/admin/assign-bank-details", requestOptions);
+                const response = await fetch(`${app_url}/admin/assign-bank-details`, requestOptions);
                 const result = await response.json();
                 const data = result?.data;
                 setBankData(data);
@@ -108,7 +109,7 @@ const BankDetailsForm = () => {
 
         try {
             setLoading(true);
-            const response = await fetch("https://dev.zuget.com/admin/update-bank-data", requestOptions);
+            const response = await fetch(`${app_url}/admin/update-bank-data`, requestOptions);
             const result = await response.json();
             setCount(count + 1)
             alert("Bank details saved!");
@@ -153,7 +154,7 @@ const BankDetailsForm = () => {
                     redirect: "follow"
                 };
 
-                const res = await fetch(`https://dev.zuget.com/admin/update-bank-details`, requestOptions);
+                const res = await fetch(`${app_url}/admin/update-bank-details`, requestOptions);
                 if (res.ok) {
                     Swal.fire('Deleted!', 'Bank updated successfully.', 'success');
                 } else {

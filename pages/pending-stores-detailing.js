@@ -10,6 +10,7 @@ import { CgCloseO } from "react-icons/cg";
 import { useKeenSlider } from "keen-slider/react"
 import "keen-slider/keen-slider.min.css"
 import Loading from '../components/Loader'
+import { app_url } from "@/utils/appUrl";
 const ComponentName = () => {
 
   const [status, setStatus] = useState(1);
@@ -30,7 +31,7 @@ const ComponentName = () => {
     formdata.append("file", file);
 
     try {
-      const res = await fetch("https://dev.zuget.com/s3/image-file", {
+      const res = await fetch(`${app_url}/s3/image-file`, {
         method: "POST",
         headers: {
           accept: "application/json",
@@ -46,7 +47,7 @@ const ComponentName = () => {
       myHeaders.append("accept", "application/json");
       myHeaders.append("Authorization", localStorage.getItem(`${localStorage.getItem('user_phone')}_token`));
       myHeaders.append("Content-Type", "application/json");
-      await fetch("https://dev.zuget.com/admin/replace-image", {
+      await fetch(`${app_url}/admin/replace-image`, {
         method: "POST",
         headers: myHeaders,
         body: JSON.stringify({
@@ -66,7 +67,7 @@ const ComponentName = () => {
   console.log(assignDoc, "assignDoc");
 
   const fetchAssignStore = async () => {
-    const response = await fetch("https://dev.zuget.com/admin/assign-store", {
+    const response = await fetch(`${app_url}/admin/assign-store`, {
       method: "POST",
       headers: {
         "Accept": "application/json",
@@ -88,7 +89,7 @@ const ComponentName = () => {
       myHeaders.append("accept", "application/json");
       myHeaders.append("Authorization", localStorage.getItem(`${localStorage.getItem('user_phone')}_token`));
       myHeaders.append("Content-Type", "application/json");
-      await fetch("https://dev.zuget.com/admin/update-store-status", {
+      await fetch(`${app_url}/admin/update-store-status`, {
         method: "PUT",
         headers: myHeaders,
         body: JSON.stringify({

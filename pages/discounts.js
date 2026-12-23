@@ -6,7 +6,8 @@ import AddDiscountForm from "@/components/AddDiscountForm";
 import DiscountsTable from "@/components/DiscountsTable";
 import DiscountComboManager from "@/components/DiscountComboManager";
 import Layout from "@/components/Layout/Layout";
-const BASE_URL = "https://dev.zuget.com/admin";
+import { app_url } from "@/utils/appUrl";
+const BASE_URL = `${app_url}/admin`;
 var APP_USER_ID = 0;
 var STORE_ID = 0;
 
@@ -27,7 +28,7 @@ export default function DiscountsPage() {
             const usertoken = usermobile
                 ? window.localStorage.getItem(`${usermobile}_token`)
                 : null;
-            const response = await fetch(`https://dev.zuget.com/admin/stores?status=approved`, {
+            const response = await fetch(`${app_url}/admin/stores?status=approved`, {
 
                 headers: {
                     'accept': 'application/json',

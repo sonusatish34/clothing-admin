@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Swal from 'sweetalert2';
 import { formatDateTime } from "@/utils/convertDate";
+import { app_url } from "@/utils/appUrl";
 
 const DISCOUNT_OPTIONS = {
     "Price Based": ["Percentage Discount", "Flat Discount", "Cart Value Discount", "Tiered / Slab Discount", "Max Discount Cap"],
@@ -23,7 +24,7 @@ const DISCOUNT_OPTIONS = {
     "Item Gift": ["Free Gift Item"]
 };
 // const AUTH_TOKEN = localStorage.getItem(`token_${localStorage.getItem('user_phone')}`);
-const BASE_URL = "https://dev.zuget.com/admin";
+const BASE_URL = `${app_url}/admin`;
 
 export default function DiscountsPage() {
     const [tokenAuth, setAuthToken] = useState('')
@@ -78,7 +79,7 @@ export default function DiscountsPage() {
             };
 
             await axios.post(
-                'https://dev.zuget.com/admin/add-discount',
+                `${app_url}/admin/add-discount`,
                 payload,
                 {
                     headers: {

@@ -6,10 +6,11 @@ import {
     FaCamera, FaSpinner, FaCheckSquare, FaSquare
 } from "react-icons/fa";
 import { FcApprove, FcDisapprove } from "react-icons/fc";
+import { app_url } from "@/utils/appUrl";
 
 // import heic2any from "heic2any";
 
-const API_BASE = "https://dev.zuget.com";
+const API_BASE = app_url;
 const ALPHA_SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"];
 const NUMERIC_SIZES = Array.from({ length: 11 }, (_, i) => (28 + i * 2).toString());
 

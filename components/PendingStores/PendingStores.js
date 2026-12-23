@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useQuery } from '@tanstack/react-query';
 import { fetchAssignStore } from '@/services/api';
+import { app_url } from "@/utils/appUrl";
 
 const ComponentName = () => {
 
@@ -18,7 +19,7 @@ const ComponentName = () => {
     localStorage.getItem('user_role_id') == '5' ? setRole('approval') : setRole('admin')
 
     async function fetchStores() {
-      const response = await fetch(`https://dev.zuget.com/admin/assign-store`, {
+      const response = await fetch(`${app_url}/admin/assign-store`, {
         method: 'POST',
         headers: {
           'accept': 'application/json',

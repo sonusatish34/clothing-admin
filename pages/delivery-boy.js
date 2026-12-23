@@ -4,6 +4,7 @@ import Swal from 'sweetalert2'; // SweetAlert2 for popups
 import Image from 'next/image';
 import Loading from '../components/Loader'
 import { GoDotFill } from "react-icons/go";
+import { app_url } from "@/utils/appUrl";
 
 export default function ProfilePage() {
   const [profileData, setProfileData] = useState(null);
@@ -34,7 +35,7 @@ export default function ProfilePage() {
           redirect: "follow"
         };
 
-        const response = await fetch("https://dev.zuget.com/admin/assign-profile", requestOptions);
+        const response = await fetch(`${app_url}/admin/assign-profile`, requestOptions);
         const result = await response.json();
         setProfileData(result);
       } catch (err) {
@@ -62,7 +63,7 @@ export default function ProfilePage() {
           redirect: "follow"
         };
 
-        const response = await fetch(`https://dev.zuget.com/admin/${tab}-profiles`, requestOptions);
+        const response = await fetch(`${app_url}/admin/${tab}-profiles`, requestOptions);
         const result = await response.json();
         setPendingData(result);
       } catch (err) {
@@ -107,7 +108,7 @@ export default function ProfilePage() {
 
 
     const response = await fetch(
-      "https://dev.zuget.com/admin/update-assign-status",
+      `${app_url}/admin/update-assign-status`,
       requestOptions
     );
 
@@ -178,7 +179,7 @@ export default function ProfilePage() {
         };
 
         const response = await fetch(
-          "https://dev.zuget.com/admin/update-profile-details",
+          `${app_url}/admin/update-profile-details`,
           requestOptions
         );
         const result = await response.json();
@@ -231,7 +232,7 @@ export default function ProfilePage() {
         };
 
         const response = await fetch(
-          "https://dev.zuget.com/admin/update-profile-details",
+          `${app_url}/admin/update-profile-details`,
           requestOptions
         );
         const result = await response.json();

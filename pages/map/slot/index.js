@@ -2,6 +2,7 @@
 
 import Layout from '@/components/Layout/Layout';
 import React, { useState, useEffect } from 'react';
+import { app_url } from "@/utils/appUrl";
 
 // Static 2-hour operational slot blocks
 const TIME_SLOTS = [
@@ -69,7 +70,7 @@ const ZoneSlotForm = () => {
       const token = String(localStorage.getItem(`${phoneKey}_token`));
 
       const response = await fetch(
-        `https://dev.zuget.com/admin/slots?search_start_date=${startDate}&search_end_date=${endDate}&zone_type=${activeZone}`,
+        `${app_url}/admin/slots?search_start_date=${startDate}&search_end_date=${endDate}&zone_type=${activeZone}`,
         {
           method: 'GET',
           headers: {
@@ -177,7 +178,7 @@ const ZoneSlotForm = () => {
       const phoneKey = localStorage.getItem('user_phone');
       const token = String(localStorage.getItem(`${phoneKey}_token`));
 
-      const response = await fetch('https://dev.zuget.com/admin/add-zone-slots', {
+      const response = await fetch(`${app_url}/admin/add-zone-slots`, {
         method: 'POST',
         headers: {
           'accept': 'application/json',
